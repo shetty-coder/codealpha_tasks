@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phishing Awareness Training</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f5;color:#1a1a1a;min-height:100vh}
+.app{max-width:720px;margin:0 auto;padding:1.5rem 1rem}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:8px}
+.lang-toggle{display:flex;gap:4px}
+.lang-btn{padding:4px 12px;border-radius:20px;border:1px solid #ccc;background:transparent;cursor:pointer;font-size:12px;font-weight:500;color:#555}
+.lang-btn.active{background:#378ADD;color:#fff;border-color:transparent}
+.progress-bar{height:4px;background:#e0e0e0;border-radius:2px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{height:100%;background:#378ADD;border-radius:2px;transition:width 0.4s ease}
+.nav-tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:20px;border:1px solid #ccc;background:transparent;cursor:pointer;font-size:13px;color:#555;transition:all 0.2s}
+.tab.active{background:#dbeeff;color:#185FA5;border-color:transparent}
+.tab.done{background:#d4f5e9;color:#0F6E56;border-color:transparent}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.section-title{font-size:22px;font-weight:500;margin-bottom:0.5rem}
+.section-sub{font-size:15px;color:#555;line-height:1.6;margin-bottom:1rem}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500;margin-bottom:0.75rem}
+.badge-danger{background:#fde8e8;color:#a32d2d}
+.badge-warn{background:#fef3d8;color:#854F0B}
+.badge-info{background:#dbeeff;color:#185FA5}
+.badge-success{background:#d4f5e9;color:#0F6E56}
+.email-mockup{border:1px solid #ccc;border-radius:8px;overflow:hidden;margin:0.75rem 0}
+.email-header{background:#f9f9f9;padding:10px 14px;font-size:13px;border-bottom:1px solid #e0e0e0}
+.email-field{display:flex;gap:8px;margin-bottom:4px}
+.email-label{color:#888;min-width:44px}
+.email-body{padding:14px;font-size:14px;line-height:1.7}
+.red-flag{background:rgba(226,75,74,0.07);border-left:3px solid #E24B4A;border-radius:0 4px 4px 0;padding:8px 12px;margin:6px 0;font-size:13px}
+.red-flag span{color:#A32D2D;font-weight:500}
+.quiz-option{padding:10px 14px;border:1px solid #ccc;border-radius:8px;cursor:pointer;font-size:14px;margin:6px 0;transition:all 0.2s;display:flex;align-items:center;gap:10px}
+.quiz-option:hover{background:#f5f5f5}
+.quiz-option.correct{border-color:#1D9E75;background:#d4f5e9;color:#0F6E56}
+.quiz-option.wrong{border-color:#E24B4A;background:#fde8e8;color:#a32d2d}
+.quiz-option.disabled{pointer-events:none}
+.quiz-explain{padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;margin-top:8px}
+.quiz-explain.correct{background:#d4f5e9;color:#0F6E56}
+.quiz-explain.wrong{background:#fde8e8;color:#a32d2d}
+.tip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:0.75rem}
+.tip-card{padding:12px;border:1px solid #e0e0e0;border-radius:8px;background:#f9f9f9}
+.tip-icon{font-size:20px;margin-bottom:6px}
+.tip-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.tip-desc{font-size:12px;color:#666;line-height:1.5}
+.scenario-box{border:1px solid #ccc;border-radius:8px;padding:14px;margin:8px 0;font-size:14px;line-height:1.7;background:#f9f9f9}
+.btn{padding:8px 18px;border-radius:8px;border:1px solid #ccc;background:transparent;cursor:pointer;font-size:14px;color:#1a1a1a;transition:all 0.2s}
+.btn:hover{background:#f0f0f0}
+.btn-primary{background:#378ADD;color:#fff;border-color:transparent}
+.btn-primary:hover{background:#185FA5}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;gap:10px}
+.score-circle{width:90px;height:90px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:500;margin:0 auto 1rem}
+.highlight{background:rgba(226,75,74,0.12);border-radius:3px;padding:0 3px;color:#A32D2D;font-weight:500}
+.attack-list{list-style:none;padding:0}
+.attack-list li{padding:8px 0;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;font-size:14px;line-height:1.5}
+.attack-list li:last-child{border-bottom:none}
+.attack-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.url-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.url-box{padding:10px 12px;border-radius:8px;font-size:13px;font-family:monospace}
+.url-real{border:1px solid #1D9E75;background:rgba(29,158,117,0.06)}
+.url-fake{border:1px solid #E24B4A;background:rgba(226,75,74,0.06)}
+.url-label{font-size:11px;font-weight:500;margin-bottom:4px}
+.url-real .url-label{color:#0F6E56}
+.url-fake .url-label{color:#A32D2D}
+.cert-demo{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;border:1px solid #e0e0e0;border-radius:8px;margin:6px 0}
+.social-card{padding:10px 14px;border-left:3px solid #378ADD;border-radius:0 8px 8px 0;background:#f0f7ff;margin:8px 0;font-size:14px}
+.social-name{font-weight:500;font-size:13px;color:#185FA5;margin-bottom:2px}
+.name-screen{text-align:center;padding:2rem 1rem}
+.name-input{padding:10px 14px;border:1px solid #ccc;border-radius:8px;font-size:16px;width:100%;max-width:320px;margin:1rem auto;display:block;outline:none}
+.name-input:focus{border-color:#378ADD}
+.certificate{background:#fff;border:3px solid #378ADD;border-radius:16px;padding:2rem;text-align:center;position:relative;margin-bottom:1rem}
+.cert-border{position:absolute;inset:8px;border:1px dashed #378ADD;border-radius:10px;pointer-events:none}
+.cert-title{font-size:13px;letter-spacing:3px;color:#888;text-transform:uppercase;margin-bottom:0.5rem}
+.cert-heading{font-size:26px;font-weight:700;color:#185FA5;margin-bottom:0.5rem}
+.cert-name{font-size:28px;font-weight:600;color:#1a1a1a;margin:0.75rem 0;font-style:italic}
+.cert-date{font-size:12px;color:#999;margin-top:1rem}
+.cert-badge{font-size:48px;margin-bottom:0.5rem}
+.saved-banner{background:#d4f5e9;color:#0F6E56;padding:6px 14px;border-radius:8px;font-size:13px;display:none;margin-bottom:0.75rem;text-align:center}
+.quiz-counter{font-size:12px;color:#888;margin-bottom:0.75rem;padding:6px 12px;background:#f5f5f5;border-radius:20px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="top-bar">
+  <div style="font-size:14px;font-weight:500;color:#378ADD"><i class="ti ti-shield"></i> Phishing Awareness Training</div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnEn" onclick="setLang('en')">🇬🇧 English</button>
+    <button class="lang-btn" id="btnHi" onclick="setLang('hi')">🇮🇳 हिंदी</button>
+  </div>
+</div>
+
+<div class="saved-banner" id="savedBanner"></div>
+
+<div id="nameScreen" class="card name-screen">
+  <div style="font-size:40px;margin-bottom:0.5rem">🛡️</div>
+  <div class="section-title" id="ns-title">Welcome to Phishing Awareness Training</div>
+  <div class="section-sub" id="ns-sub">Enter your name to begin. Your progress will be saved automatically.</div>
+  <input type="text" class="name-input" id="nameInput" placeholder="Enter your full name...">
+  <button class="btn btn-primary" style="margin-top:0.5rem" onclick="startTraining()" id="ns-btn">Start Training →</button>
+</div>
+
+<div id="mainApp" style="display:none">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="nav-tabs" id="navTabs"></div>
+  <div id="content"></div>
+  <div class="nav-row">
+    <button class="btn" id="prevBtn" onclick="navigate(-1)"><i class="ti ti-arrow-left"></i> <span id="btn-back">Back</span></button>
+    <span style="font-size:13px;color:#888" id="pageIndicator"></span>
+    <button class="btn btn-primary" id="nextBtn" onclick="navigate(1)"><span id="btn-next">Next</span> <i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+</div>
+<script>
+let lang='en', userName='', current=0, quizAnswers={}, quizScores={};
+
+const T = (k) => (t[lang]||t['en'])[k] || (t['en'][k]) || k;
+
+const t = {
+en:{
+  welcome:'Welcome to Phishing Awareness Training',
+  welcomeSub:'Enter your name to begin. Your progress will be saved automatically.',
+  startBtn:'Start Training →',
+  back:'Back', next:'Next', seeResults:'See Results',
+  knowledgeCheck:'Knowledge Check',
+  correct:'✓ Correct!', notQuite:'✗ Not quite.',
+  progressSaved:'Progress saved!',
+  tabs:['Welcome','Spot Phishing','Quiz 1','Fake URLs','Quiz 2','Social Eng.','Quiz 3','Best Practices','Quiz 4','Real-World Quiz','Results'],
+  introTitle:'Phishing Awareness Training',
+  introSub:'Learn to recognize and defend against one of the most common cyber threats.',
+  introTime:'Estimated time: 12-15 minutes | 5 interactive quizzes included',
+  card1t:'Phishing Emails',card1d:'Spot deceptive emails designed to steal your credentials',
+  card2t:'Fake Websites',card2d:'Identify fraudulent sites that mimic trusted brands',
+  card3t:'Social Engineering',card3d:'Understand manipulation tactics attackers use',
+  card4t:'Best Practices',card4d:'Actionable steps to protect yourself and your team',
+  recognizeTitle:'Spotting a phishing email',
+  recognizeSub:'Phishing emails impersonate trusted organizations to trick you into revealing credentials, clicking malicious links, or downloading malware.',
+  rfTitle:'Red flags identified:',
+  rf1:'🚩 Fake sender domain: "paypa1-secure.com" — number 1 instead of letter l',
+  rf2:'🚩 Generic greeting: "Valued Customer" — legitimate services use your actual name',
+  rf3:'🚩 Artificial urgency: "24 hours or your account will be closed" — pressure tactic',
+  rf4:'🚩 Suspicious link: Always hover to preview — URL does not match paypal.com',
+  rf5:'🚩 Fear-based language: "Suspended", "permanently closed" — bypasses rational thinking',
+  emailFrom:'PayPal Support <support@paypa1-secure.com>',
+  emailSubject:'URGENT: Your account has been suspended!',
+  emailBody:'Dear <span class="highlight">Valued Customer</span>,<br><br>We have detected <span class="highlight">suspicious activity</span> on your account. It has been <strong>temporarily suspended</strong>. Verify identity <span class="highlight">within 24 hours</span> or your account will be permanently closed.<br><br><a href="#" onclick="return false" style="color:#E24B4A">Click here to verify your account immediately &rarr;</a><br><br><span class="highlight">Regards,<br>The PayPal Security Team</span>',
+  urlTitle:'How attackers fake URLs',
+  urlSub:'Phishing sites look identical to real ones. The URL is your most reliable signal.',
+  urlReal:'✓ Legitimate',urlFake:'✗ Phishing',
+  urlCheckTitle:'What to check:',
+  urlc1t:'HTTPS is not enough.',urlc1d:'Attackers also get SSL certificates. A padlock ≠ safe. Always verify the domain name too.',
+  urlc2t:'Read from right to left.',urlc2d:'In "amazon.com.evil.ru/login", the actual domain is "evil.ru".',
+  urlc3t:'Homoglyph attacks.',urlc3d:'Letters swapped with look-alikes: "rn" for "m", "0" for "O", "1" for "l".',
+  urlc4t:'Suspicious TLDs.',urlc4d:'Be cautious of .xyz, .ru, .click for well-known brand sites.',
+  socialTitle:'Manipulation tactics attackers use',
+  socialSub:'Social engineering exploits human psychology rather than technical vulnerabilities.',
+  s1t:'Urgency & Scarcity',s1d:'"Act within 1 hour or your account is deleted." Urgency bypasses rational thinking.',
+  s2t:'Authority Impersonation',s2d:'"This is your CEO." Attackers pretend to be trusted figures to lower your guard.',
+  s3t:'Baiting',s3d:'"You won a prize! Click to claim." If it sounds too good to be true — it\'s bait.',
+  s4t:'Pretexting',s4d:'Attacker invents a scenario: "I\'m from IT and need your credentials to fix a server issue."',
+  s5t:'Vishing (Voice Phishing)',s5d:'Attackers call directly with spoofed caller ID, using info from LinkedIn.',
+  s6t:'Smishing (SMS Phishing)',s6d:'"Your package is delayed, click here." Never tap short links in unexpected texts.',
+  spearTitle:'Real scenario — spear phishing:',
+  sp1t:'Attacker researches you on LinkedIn',sp1d:'Finds your name, company, manager, and current project.',
+  sp2t:'Targeted email arrives',sp2d:'"Hi [Your Name], [Manager] asked me to share the Q3 report. Please sign the NDA — link below."',
+  sp3t:'Result',sp3d:'You click, enter credentials on a fake page, and the attacker has your corporate login.',
+  tipsTitle:'Best practices to stay safe',
+  tipsSub:'These habits dramatically reduce your risk of falling for a phishing attack.',
+  t1t:'Enable MFA everywhere',t1d:'Multi-factor authentication stops attackers even if your password is stolen.',
+  t2t:'Never click email links',t2d:'Type URLs directly into your browser. Bookmark important sites.',
+  t3t:'Verify out-of-band',t3d:'If someone calls claiming to be IT, hang up and call back on the official number.',
+  t4t:'Report suspicious email',t4d:'Use "Report Phishing" button to protect your entire organization.',
+  t5t:'Use a password manager',t5d:'Password managers autofill only on legitimate domains — not fake websites.',
+  t6t:'Keep software updated',t6d:'Patched software closes vulnerabilities that phishing malware exploits.',
+  goldenRule:'Golden rule: If something feels urgent and pressures you to act immediately — pause. That pressure IS the attack.',
+  excellent:'Excellent!',good:'Good job',keep:'Keep learning',
+  excellentMsg:'Perfect score! You have strong phishing awareness. Share your knowledge with your team!',
+  goodMsg:'Solid understanding! Review the sections where you hesitated to reinforce the concepts.',
+  keepMsg:"Phishing is tricky — that's why attackers use it. Review the module again to strengthen your defenses.",
+  trainingComplete:'Training Complete',
+  keyTakeaways:'Key takeaways',
+  tk1:'Always verify the sender email domain — not just the display name',
+  tk2:'Read URLs from right to left to find the real domain',
+  tk3:'Urgency and fear are manipulation tools — pause before acting',
+  tk4:'Legitimate IT or banks will never ask for your password',
+  tk5:'Enable MFA and use a password manager as your last line of defense',
+  restart:'Restart Module',
+  downloadCert:'Download Certificate',
+  certTitle:'Certificate of Completion',
+  certHeading:'Phishing Awareness Training',
+  certThis:'This certifies that',certHas:'has successfully completed the',
+  certDesc:'Phishing Awareness & Cybersecurity Training Module',
+  certCovering:'covering phishing detection, fake URL identification, social engineering tactics, and cybersecurity best practices.',
+  secAwareness:'Security Awareness Training',
+  quizOf:'Question',of:'of',
+  // Quiz questions
+  q1:'You receive an email from "support@paypa1.com" saying your account is suspended. What should you do?',
+  q1o:['Click the link in the email to verify your account immediately','Reply asking for more information','Go directly to paypal.com in your browser and check your account','Call the phone number in the email'],
+  q1e:'Always navigate directly to official websites rather than clicking email links. Notice "paypa1" uses the number 1 instead of l — a classic lookalike trick.',
+  q2:'Which of these URLs is safest for "Bank of America" login?',
+  q2o:['bankofamerica.com.secure-login.net','secure.bankofamerica.com','bankofamerica-login.com','bankofamerica.verify-account.com'],
+  q2e:'Only "secure.bankofamerica.com" is a legitimate subdomain of bankofamerica.com. The others are attacker-controlled domains.',
+  q3:'A caller says they are from your IT department and need your password to fix a critical security issue. What is this?',
+  q3o:['Legitimate IT support request','Vishing — a social engineering attack','A routine security check','Fine if they know your employee ID'],
+  q3e:'Legitimate IT staff will NEVER ask for your password over the phone. This is vishing. Always verify by calling IT back on an official number.',
+  q4:'You receive an SMS: "Your package is delayed. Track it here: bit.ly/pkg-track". What do you do?',
+  q4o:['Tap the link immediately to check your package','Ignore it — you were not expecting a package','Search for the delivery company directly in your browser','Forward the message to friends'],
+  q4e:'This is smishing (SMS phishing). Never tap shortened links in unexpected texts. Instead, go directly to the official courier website to track packages.',
+  q5:'An email says "You have won a $500 Amazon gift card! Claim now — offer expires in 1 hour." What is this?',
+  q5o:['A real Amazon promotion — claim it quickly','Definitely phishing — urgency + prize = classic bait','Probably real if it came to your work email','You should forward it to colleagues'],
+  q5e:'Urgency + unexpected prize = textbook phishing bait. Attackers create fake time pressure so you act before thinking. Amazon never gives random gift cards via email.',
+},
+hi:{
+  welcome:'फ़िशिंग जागरूकता प्रशिक्षण में आपका स्वागत है',
+  welcomeSub:'शुरू करने के लिए अपना नाम दर्ज करें। आपकी प्रगति स्वचालित रूप से सहेजी जाएगी।',
+  startBtn:'प्रशिक्षण शुरू करें →',
+  back:'पीछे',next:'आगे',seeResults:'परिणाम देखें',
+  knowledgeCheck:'ज्ञान जाँच',
+  correct:'✓ सही!',notQuite:'✗ गलत।',
+  progressSaved:'प्रगति सहेजी गई!',
+  tabs:['स्वागत','फ़िशिंग पहचानें','प्रश्नोत्तरी 1','नकली URL','प्रश्नोत्तरी 2','सोशल इंजी.','प्रश्नोत्तरी 3','सुरक्षा टिप्स','प्रश्नोत्तरी 4','वास्तविक प्रश्नोत्तरी 5','परिणाम'],
+  introTitle:'फ़िशिंग जागरूकता प्रशिक्षण',
+  introSub:'सबसे सामान्य साइबर खतरों को पहचानना और उनसे बचाव करना सीखें।',
+  introTime:'अनुमानित समय: 12-15 मिनट | 5 इंटरैक्टिव प्रश्नोत्तरी शामिल',
+  card1t:'फ़िशिंग ईमेल',card1d:'धोखे वाले ईमेल पहचानें जो आपके पासवर्ड चुराने के लिए भेजे जाते हैं',
+  card2t:'नकली वेबसाइट',card2d:'असली जैसी दिखने वाली धोखाधड़ी वाली साइटें पहचानें',
+  card3t:'सोशल इंजीनियरिंग',card3d:'हमलावरों द्वारा उपयोग की जाने वाली हेरफेर तकनीकें समझें',
+  card4t:'सुरक्षा उपाय',card4d:'खुद को और अपनी टीम को सुरक्षित रखने के लिए कदम उठाएं',
+  recognizeTitle:'फ़िशिंग ईमेल कैसे पहचानें',
+  recognizeSub:'फ़िशिंग ईमेल विश्वसनीय संगठनों की नकल करके आपको पासवर्ड देने या नकली लिंक पर क्लिक करने के लिए मजबूर करते हैं।',
+  rfTitle:'पहचाने गए खतरे के संकेत:',
+  rf1:'🚩 नकली डोमेन: "paypa1-secure.com" — अक्षर l की जगह नंबर 1',
+  rf2:'🚩 सामान्य अभिवादन: "Valued Customer" — असली सेवाएं आपका नाम उपयोग करती हैं',
+  rf3:'🚩 कृत्रिम जल्दबाज़ी: "24 घंटे में verify करें" — दबाव की रणनीति',
+  rf4:'🚩 संदिग्ध लिंक: hover करके देखें — URL paypal.com से मेल नहीं खाता',
+  rf5:'🚩 डर-आधारित भाषा: "Suspended" — तर्कसंगत सोच को बाईपास करता है',
+  emailFrom:'PayPal Support <support@paypa1-secure.com>',
+  emailSubject:'अत्यावश्यक: आपका खाता निलंबित कर दिया गया है!',
+  emailBody:'प्रिय <span class="highlight">मूल्यवान ग्राहक</span>,<br><br>हमने आपके खाते पर <span class="highlight">संदिग्ध गतिविधि</span> का पता लगाया है। खाता <strong>अस्थायी रूप से निलंबित</strong> है। <span class="highlight">24 घंटों के भीतर</span> सत्यापित करें।<br><br><a href="#" onclick="return false" style="color:#E24B4A">अपना खाता तुरंत सत्यापित करें &rarr;</a><br><br><span class="highlight">धन्यवाद,<br>PayPal सुरक्षा टीम</span>',
+  urlTitle:'हमलावर URL कैसे नकली बनाते हैं',
+  urlSub:'फ़िशिंग साइटें असली साइटों जैसी दिखती हैं। URL आपका सबसे विश्वसनीय संकेत है।',
+  urlReal:'✓ असली',urlFake:'✗ नकली',
+  urlCheckTitle:'क्या जांचें:',
+  urlc1t:'HTTPS काफी नहीं है।',urlc1d:'हमलावर भी SSL प्रमाणपत्र प्राप्त कर सकते हैं। ताला ≠ सुरक्षित।',
+  urlc2t:'दाएं से बाएं पढ़ें।',urlc2d:'"amazon.com.evil.ru/login" में असली डोमेन "evil.ru" है।',
+  urlc3t:'Homoglyph हमले।',urlc3d:'अक्षर बदलाव: "rn" को "m" की तरह दिखाना।',
+  urlc4t:'संदिग्ध TLD।',urlc4d:'प्रसिद्ध ब्रांड के लिए .xyz, .ru, .click से सावधान रहें।',
+  socialTitle:'हमलावर कौन सी हेरफेर तकनीकें उपयोग करते हैं',
+  socialSub:'सोशल इंजीनियरिंग तकनीकी कमज़ोरियों के बजाय मानवीय मनोविज्ञान का शोषण करती है।',
+  s1t:'जल्दबाज़ी और दबाव',s1d:'"1 घंटे में काम करें वरना खाता बंद।"',
+  s2t:'अधिकार की नकल',s2d:'"मैं आपका CEO हूं।" हमलावर विश्वसनीय व्यक्तियों की नकल करते हैं।',
+  s3t:'लालच देना',s3d:'"आपने पुरस्कार जीता!" — अगर बहुत अच्छा लगे तो जाल है।',
+  s4t:'बहाना बनाना',s4d:'हमलावर एक कहानी गढ़ता है: "IT से हूं, पासवर्ड चाहिए।"',
+  s5t:'Vishing (आवाज़ फ़िशिंग)',s5d:'हमलावर नकली caller ID के साथ सीधे कॉल करते हैं।',
+  s6t:'Smishing (SMS फ़िशिंग)',s6d:'"पैकेज देरी से आएगा, यहाँ क्लिक करें।" SMS लिंक कभी न टैप करें।',
+  spearTitle:'वास्तविक परिदृश्य — स्पीयर फ़िशिंग:',
+  sp1t:'हमलावर LinkedIn पर शोध करता है',sp1d:'आपका नाम, कंपनी, मैनेजर पता करता है।',
+  sp2t:'लक्षित ईमेल आती है',sp2d:'"नमस्ते, [मैनेजर] ने Q3 रिपोर्ट साझा करने को कहा। NDA साइन करें।"',
+  sp3t:'परिणाम',sp3d:'आप क्लिक करते हैं, नकली पेज पर credentials डालते हैं।',
+  tipsTitle:'सुरक्षित रहने के लिए सर्वोत्तम तरीके',
+  tipsSub:'ये आदतें फ़िशिंग हमले का शिकार होने का जोखिम नाटकीय रूप से कम करती हैं।',
+  t1t:'हर जगह MFA सक्षम करें',t1d:'Multi-factor authentication पासवर्ड चोरी होने पर भी हमलावरों को रोकता है।',
+  t2t:'ईमेल लिंक पर क्लिक न करें',t2d:'URL सीधे browser में टाइप करें। महत्वपूर्ण साइटों को bookmark करें।',
+  t3t:'बाहरी माध्यम से सत्यापित करें',t3d:'IT होने का दावा करने वाले को official नंबर पर वापस कॉल करें।',
+  t4t:'संदिग्ध ईमेल रिपोर्ट करें',t4d:'"Report Phishing" बटन से पूरी organization की रक्षा करें।',
+  t5t:'Password manager उपयोग करें',t5d:'Password managers केवल असली domains पर autofill करते हैं।',
+  t6t:'सॉफ़्टवेयर अपडेट रखें',t6d:'Patched software malware की कमज़ोरियों को बंद करता है।',
+  goldenRule:'सुनहरा नियम: अगर कुछ जल्दी करने का दबाव डाले — रुकें। वह दबाव ही हमला है।',
+  excellent:'शानदार!',good:'बढ़िया!',keep:'और सीखें',
+  excellentMsg:'परफेक्ट स्कोर! आपमें मजबूत फ़िशिंग जागरूकता है।',
+  goodMsg:'अच्छी समझ! जहाँ आप हिचकिचाए उन sections को दोबारा देखें।',
+  keepMsg:'फ़िशिंग मुश्किल है — module दोबारा देखें।',
+  trainingComplete:'प्रशिक्षण पूर्ण',
+  keyTakeaways:'मुख्य बातें',
+  tk1:'हमेशा प्रेषक का ईमेल डोमेन जांचें',
+  tk2:'असली डोमेन खोजने के लिए URL को दाएं से बाएं पढ़ें',
+  tk3:'जल्दबाज़ी और डर हेरफेर के औज़ार हैं — रुकें',
+  tk4:'वैध IT या बैंक कभी भी पासवर्ड नहीं मांगेंगे',
+  tk5:'MFA सक्षम करें और password manager का उपयोग करें',
+  restart:'Module दोबारा शुरू करें',
+  downloadCert:'प्रमाणपत्र डाउनलोड करें',
+  certTitle:'पूर्णता प्रमाणपत्र',
+  certHeading:'फ़िशिंग जागरूकता प्रशिक्षण',
+  certThis:'यह प्रमाणित करता है कि',certHas:'ने सफलतापूर्वक पूरा किया है',
+  certDesc:'फ़िशिंग जागरूकता और साइबर सुरक्षा प्रशिक्षण मॉड्यूल',
+  certCovering:'जिसमें फ़िशिंग पहचान, नकली URL पहचान, सोशल इंजीनियरिंग, और साइबर सुरक्षा सर्वोत्तम प्रथाएं शामिल हैं।',
+  secAwareness:'सुरक्षा जागरूकता प्रशिक्षण',
+  quizOf:'प्रश्न',of:'में से',
+  q1:'आपको "support@paypa1.com" से ईमेल आती है कि आपका खाता निलंबित है। आप क्या करेंगे?',
+  q1o:['तुरंत ईमेल के लिंक पर क्लिक करें','अधिक जानकारी के लिए reply करें','सीधे browser में paypal.com खोलें','ईमेल में दिए फ़ोन नंबर पर कॉल करें'],
+  q1e:'ईमेल लिंक पर क्लिक करने की बजाय हमेशा सीधे आधिकारिक वेबसाइट पर जाएं। "paypa1" में l की जगह 1 है।',
+  q2:'"Bank of America" login के लिए कौन सा URL सबसे सुरक्षित है?',
+  q2o:['bankofamerica.com.secure-login.net','secure.bankofamerica.com','bankofamerica-login.com','bankofamerica.verify-account.com'],
+  q2e:'केवल "secure.bankofamerica.com" bankofamerica.com का वैध subdomain है।',
+  q3:'एक कॉलर IT विभाग से बताकर पासवर्ड माँगता है। यह क्या है?',
+  q3o:['वैध IT सहायता','Vishing — सोशल इंजीनियरिंग हमला','नियमित सुरक्षा जांच','ठीक है अगर employee ID पता है'],
+  q3e:'वैध IT कर्मचारी कभी भी फोन पर पासवर्ड नहीं मांगते। यह vishing है।',
+  q4:'SMS आता है: "आपका पैकेज देरी से आएगा। यहाँ ट्रैक करें: bit.ly/pkg-track"। आप क्या करेंगे?',
+  q4o:['तुरंत लिंक tap करें','इसे ignore करें — पैकेज की उम्मीद नहीं थी','courier की आधिकारिक वेबसाइट पर सीधे जाएं','दोस्तों को forward करें'],
+  q4e:'यह smishing है। अप्रत्याशित SMS में shortened links कभी tap न करें। Official courier वेबसाइट पर जाएं।',
+  q5:'ईमेल आती है: "आपने ₹40,000 का Amazon gift card जीता! 1 घंटे में claim करें।" यह क्या है?',
+  q5o:['असली Amazon प्रमोशन — तुरंत claim करें','फ़िशिंग — जल्दबाज़ी + पुरस्कार = क्लासिक जाल','अगर work email पर आई तो शायद real है','सहकर्मियों को forward करें'],
+  q5e:'जल्दबाज़ी + अप्रत्याशित पुरस्कार = फ़िशिंग जाल। Amazon कभी भी random gift cards email नहीं देता।',
+}
+};
+
+// Sections: 11 total with 5 quizzes
+const sections = ['intro','recognize','quiz1','fakeurl','quiz2','social','quiz3','tips','quiz4','quiz5','result'];
+
+const quizData = {
+  quiz1:{qKey:'q1',oKey:'q1o',eKey:'q1e',correct:2,qid:'q1',num:1},
+  quiz2:{qKey:'q2',oKey:'q2o',eKey:'q2e',correct:1,qid:'q2',num:2},
+  quiz3:{qKey:'q3',oKey:'q3o',eKey:'q3e',correct:1,qid:'q3',num:3},
+  quiz4:{qKey:'q4',oKey:'q4o',eKey:'q4e',correct:2,qid:'q4',num:4},
+  quiz5:{qKey:'q5',oKey:'q5o',eKey:'q5e',correct:1,qid:'q5',num:5},
+};
+
+function setLang(l){
+  lang=l;
+  document.getElementById('btnEn').className='lang-btn'+(l==='en'?' active':'');
+  document.getElementById('btnHi').className='lang-btn'+(l==='hi'?' active':'');
+  if(userName) renderSection();
+  else {
+    document.getElementById('ns-title').textContent=T('welcome');
+    document.getElementById('ns-sub').textContent=T('welcomeSub');
+    document.getElementById('nameInput').placeholder=T('startBtn');
+    document.getElementById('ns-btn').textContent=T('startBtn');
+  }
+  saveProgress();
+}
+
+function startTraining(){
+  const n=document.getElementById('nameInput').value.trim();
+  if(!n){alert(lang==='hi'?'कृपया अपना नाम दर्ज करें।':'Please enter your name.');return;}
+  userName=n;
+  document.getElementById('nameScreen').style.display='none';
+  document.getElementById('mainApp').style.display='block';
+  saveProgress();renderSection();
+}
+
+function saveProgress(){
+  try{
+    localStorage.setItem('phishing_v3',JSON.stringify({lang,userName,current,quizAnswers,quizScores}));
+    if(userName){
+      const b=document.getElementById('savedBanner');
+      b.textContent='✓ '+T('progressSaved');b.style.display='block';
+      setTimeout(()=>b.style.display='none',2000);
+    }
+  }catch(e){}
+}
+
+function loadProgress(){
+  try{
+    const d=JSON.parse(localStorage.getItem('phishing_v3'));
+    if(d&&d.userName){
+      lang=d.lang||'en';userName=d.userName;current=d.current||0;
+      quizAnswers=d.quizAnswers||{};quizScores=d.quizScores||{};
+      document.getElementById('btnEn').className='lang-btn'+(lang==='en'?' active':'');
+      document.getElementById('btnHi').className='lang-btn'+(lang==='hi'?' active':'');
+      document.getElementById('nameInput').value=userName;
+      document.getElementById('nameScreen').style.display='none';
+      document.getElementById('mainApp').style.display='block';
+      renderSection();return true;
+    }
+  }catch(e){}return false;
+}
+
+function renderIntro(){
+  return `<div class="card">
+  <div class="badge badge-danger"><i class="ti ti-shield-exclamation"></i> ${T('secAwareness')}</div>
+  <div class="section-title">${T('introTitle')}</div>
+  <div class="section-sub">${T('introSub')}</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:1rem">
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-mail" style="color:#E24B4A"></i></div><div class="tip-title">${T('card1t')}</div><div class="tip-desc">${T('card1d')}</div></div>
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-link" style="color:#BA7517"></i></div><div class="tip-title">${T('card2t')}</div><div class="tip-desc">${T('card2d')}</div></div>
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-users" style="color:#185FA5"></i></div><div class="tip-title">${T('card3t')}</div><div class="tip-desc">${T('card3d')}</div></div>
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-shield-check" style="color:#0F6E56"></i></div><div class="tip-title">${T('card4t')}</div><div class="tip-desc">${T('card4d')}</div></div>
+  </div>
+  <div style="margin-top:1rem;padding:10px 14px;background:#f5f5f5;border-radius:8px;font-size:13px;color:#666">
+    <i class="ti ti-clock"></i> &nbsp;${T('introTime')}
+  </div>
+  </div>`;
+}
+
+function renderRecognize(){
+  return `<div class="card">
+  <div class="badge badge-danger"><i class="ti ti-mail"></i> Real-World Example</div>
+  <div class="section-title">${T('recognizeTitle')}</div>
+  <div class="section-sub">${T('recognizeSub')}</div>
+  <div class="email-mockup">
+    <div class="email-header">
+      <div class="email-field"><span class="email-label">From:</span><span class="highlight">${T('emailFrom')}</span></div>
+      <div class="email-field"><span class="email-label">To:</span><span>you@example.com</span></div>
+      <div class="email-field"><span class="email-label">Subject:</span><span class="highlight">${T('emailSubject')}</span></div>
+    </div>
+    <div class="email-body">${T('emailBody')}</div>
+  </div>
+  <div style="font-size:13px;font-weight:500;margin:10px 0 6px;color:#555">${T('rfTitle')}</div>
+  <div class="red-flag"><span>${T('rf1')}</span></div>
+  <div class="red-flag"><span>${T('rf2')}</span></div>
+  <div class="red-flag"><span>${T('rf3')}</span></div>
+  <div class="red-flag"><span>${T('rf4')}</span></div>
+  <div class="red-flag"><span>${T('rf5')}</span></div>
+  </div>`;
+}
+
+function renderQuiz(sid){
+  const d=quizData[sid];
+  const answered=quizAnswers[d.qid];
+  const opts=T(d.oKey);
+  return `<div class="card">
+  <div class="badge badge-info"><i class="ti ti-help-circle"></i> ${T('knowledgeCheck')}</div>
+  <div class="quiz-counter">📝 Quiz ${d.num} / 5</div>
+  <div class="section-title" style="font-size:17px;margin-bottom:1rem">${T(d.qKey)}</div>
+  ${opts.map((opt,i)=>{
+    let cls='quiz-option',icon='<i class="ti ti-circle"></i>';
+    if(answered!==undefined){
+      cls+=' disabled';
+      if(i===d.correct){cls+=' correct';icon='<i class="ti ti-circle-check"></i>';}
+      else if(i===answered){cls+=' wrong';icon='<i class="ti ti-circle-x"></i>';}
+    }
+    return `<div class="${cls}" onclick="answerQuiz('${d.qid}',${i},${d.correct})">${icon} ${opt}</div>`;
+  }).join('')}
+  ${answered!==undefined?`<div class="quiz-explain ${answered===d.correct?'correct':'wrong'}"><strong>${answered===d.correct?T('correct'):T('notQuite')}</strong> ${T(d.eKey)}</div>`:''}
+  </div>`;
+}
+
+function renderFakeURL(){
+  return `<div class="card">
+  <div class="badge badge-warn"><i class="ti ti-link"></i> ${T('card2t')}</div>
+  <div class="section-title">${T('urlTitle')}</div>
+  <div class="section-sub">${T('urlSub')}</div>
+  <div class="url-compare">
+    <div class="url-box url-real"><div class="url-label">${T('urlReal')}</div>https://www.<strong>amazon.com</strong>/account</div>
+    <div class="url-box url-fake"><div class="url-label">${T('urlFake')}</div>https://amazon.com.<span class="highlight">secure-login.ru</span>/account</div>
+  </div>
+  <div class="url-compare">
+    <div class="url-box url-real"><div class="url-label">${T('urlReal')}</div>https://<strong>paypal.com</strong>/signin</div>
+    <div class="url-box url-fake"><div class="url-label">${T('urlFake')}</div>https://<span class="highlight">paypa1</span>.com/signin</div>
+  </div>
+  <div style="font-size:13px;font-weight:500;margin:12px 0 6px">${T('urlCheckTitle')}</div>
+  <ul class="attack-list">
+    <li><span class="attack-icon"><i class="ti ti-lock" style="color:#378ADD"></i></span><div><strong>${T('urlc1t')}</strong> ${T('urlc1d')}</div></li>
+    <li><span class="attack-icon"><i class="ti ti-eye" style="color:#BA7517"></i></span><div><strong>${T('urlc2t')}</strong> ${T('urlc2d')}</div></li>
+    <li><span class="attack-icon"><i class="ti ti-text-size" style="color:#A32D2D"></i></span><div><strong>${T('urlc3t')}</strong> ${T('urlc3d')}</div></li>
+    <li><span class="attack-icon"><i class="ti ti-world" style="color:#533AB7"></i></span><div><strong>${T('urlc4t')}</strong> ${T('urlc4d')}</div></li>
+  </ul>
+  <div class="cert-demo"><i class="ti ti-lock" style="color:#0F6E56"></i><span><strong>https://</strong>secure.bankofamerica.com</span><span style="margin-left:auto;font-size:12px;color:#0F6E56">bankofamerica.com ✓</span></div>
+  <div class="cert-demo"><i class="ti ti-lock" style="color:#0F6E56"></i><span><strong>https://</strong>bankofamerica.com.<span class="highlight">login-verify.net</span></span><span style="margin-left:auto;font-size:12px;color:#A32D2D">login-verify.net ✗</span></div>
+  </div>`;
+}
+
+function renderSocial(){
+  return `<div class="card">
+  <div class="badge badge-info"><i class="ti ti-users"></i> ${T('card3t')}</div>
+  <div class="section-title">${T('socialTitle')}</div>
+  <div class="section-sub">${T('socialSub')}</div>
+  <ul class="attack-list">
+    <li><span class="attack-icon"><i class="ti ti-clock-exclamation" style="color:#E24B4A"></i></span><div><strong>${T('s1t')}</strong><br><span style="color:#666;font-size:13px">${T('s1d')}</span></div></li>
+    <li><span class="attack-icon"><i class="ti ti-crown" style="color:#BA7517"></i></span><div><strong>${T('s2t')}</strong><br><span style="color:#666;font-size:13px">${T('s2d')}</span></div></li>
+    <li><span class="attack-icon"><i class="ti ti-gift" style="color:#185FA5"></i></span><div><strong>${T('s3t')}</strong><br><span style="color:#666;font-size:13px">${T('s3d')}</span></div></li>
+    <li><span class="attack-icon"><i class="ti ti-id" style="color:#533AB7"></i></span><div><strong>${T('s4t')}</strong><br><span style="color:#666;font-size:13px">${T('s4d')}</span></div></li>
+    <li><span class="attack-icon"><i class="ti ti-phone-incoming" style="color:#0F6E56"></i></span><div><strong>${T('s5t')}</strong><br><span style="color:#666;font-size:13px">${T('s5d')}</span></div></li>
+    <li><span class="attack-icon"><i class="ti ti-message-dots" style="color:#D4537E"></i></span><div><strong>${T('s6t')}</strong><br><span style="color:#666;font-size:13px">${T('s6d')}</span></div></li>
+  </ul>
+  <div style="font-size:13px;font-weight:500;margin:12px 0 6px">${T('spearTitle')}</div>
+  <div class="scenario-box">
+    <div class="social-card"><div class="social-name"><i class="ti ti-brand-linkedin"></i> ${T('sp1t')}</div>${T('sp1d')}</div>
+    <div style="text-align:center;padding:4px;color:#888">↓</div>
+    <div class="social-card" style="border-left-color:#E24B4A;background:#fff0f0"><div class="social-name" style="color:#A32D2D"><i class="ti ti-mail"></i> ${T('sp2t')}</div>${T('sp2d')}</div>
+    <div style="text-align:center;padding:4px;color:#888">↓</div>
+    <div class="social-card" style="border-left-color:#E24B4A;background:#fff0f0"><div class="social-name" style="color:#A32D2D"><i class="ti ti-alert-triangle"></i> ${T('sp3t')}</div>${T('sp3d')}</div>
+  </div>
+  </div>`;
+}
+
+function renderTips(){
+  return `<div class="card">
+  <div class="badge badge-success"><i class="ti ti-shield-check"></i> ${T('card4t')}</div>
+  <div class="section-title">${T('tipsTitle')}</div>
+  <div class="section-sub">${T('tipsSub')}</div>
+  <div class="tip-grid">
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-device-mobile" style="color:#185FA5"></i></div><div class="tip-title">${T('t1t')}</div><div class="tip-desc">${T('t1d')}</div></div>
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-link-off" style="color:#A32D2D"></i></div><div class="tip-title">${T('t2t')}</div><div class="tip-desc">${T('t2d')}</div></div>
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-phone-check" style="color:#0F6E56"></i></div><div class="tip-title">${T('t3t')}</div><div class="tip-desc">${T('t3d')}</div></div>
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-mail-check" style="color:#BA7517"></i></div><div class="tip-title">${T('t4t')}</div><div class="tip-desc">${T('t4d')}</div></div>
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-lock-password" style="color:#533AB7"></i></div><div class="tip-title">${T('t5t')}</div><div class="tip-desc">${T('t5d')}</div></div>
+    <div class="tip-card"><div class="tip-icon"><i class="ti ti-refresh-alert" style="color:#D4537E"></i></div><div class="tip-title">${T('t6t')}</div><div class="tip-desc">${T('t6d')}</div></div>
+  </div>
+  <div style="margin-top:1rem;padding:10px 14px;border:1px solid #e0e0e0;border-radius:8px;font-size:13px;line-height:1.6">
+    <strong><i class="ti ti-bulb"></i> ${T('goldenRule')}</strong>
+  </div>
+  </div>`;
+}
+
+function renderResult(){
+  const earned=Object.keys(quizScores).length;
+  const correct=Object.values(quizScores).filter(v=>v).length;
+  const pct=earned>0?Math.round((correct/earned)*100):0;
+  let grade,color,msg,bg;
+  if(pct===100){grade=T('excellent');color='#0F6E56';msg=T('excellentMsg');bg='#d4f5e9';}
+  else if(pct>=60){grade=T('good');color='#185FA5';msg=T('goodMsg');bg='#dbeeff';}
+  else{grade=T('keep');color='#BA7517';msg=T('keepMsg');bg='#fef3d8';}
+  const today=new Date().toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{year:'numeric',month:'long',day:'numeric'});
+  return `
+  <div class="card" style="text-align:center">
+    <div class="badge badge-success" style="margin:0 auto 1rem"><i class="ti ti-award"></i> ${T('trainingComplete')}</div>
+    <div class="score-circle" style="background:${bg};color:${color}">
+      <span>${pct}%</span><span style="font-size:11px;font-weight:400">${correct}/${earned}</span>
+    </div>
+    <div class="section-title">${grade}</div>
+    <div class="section-sub">${msg}</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+      <button class="btn" onclick="restartAll()"><i class="ti ti-refresh"></i> ${T('restart')}</button>
+      <button class="btn btn-primary" onclick="downloadCert()"><i class="ti ti-certificate"></i> ${T('downloadCert')}</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:500;margin-bottom:8px">${T('keyTakeaways')}</div>
+    <ul style="font-size:13px;line-height:1.8;color:#555;padding-left:1.2rem">
+      <li>${T('tk1')}</li><li>${T('tk2')}</li><li>${T('tk3')}</li><li>${T('tk4')}</li><li>${T('tk5')}</li>
+    </ul>
+  </div>
+  <div class="certificate">
+    <div class="cert-border"></div>
+    <div class="cert-badge">🛡️</div>
+    <div class="cert-title">${T('certTitle')}</div>
+    <div class="cert-heading">${T('certHeading')}</div>
+    <div style="font-size:14px;color:#555;margin:0.5rem 0">${T('certThis')}</div>
+    <div class="cert-name">${userName}</div>
+    <div style="font-size:14px;color:#555;margin-bottom:0.5rem">${T('certHas')}</div>
+    <div style="font-size:14px;color:#555;line-height:1.6"><strong>${T('certDesc')}</strong><br>${T('certCovering')}</div>
+    <div style="display:flex;justify-content:center;gap:2rem;margin-top:1.5rem">
+      <div style="text-align:center"><div style="font-size:22px;font-weight:600;color:#378ADD">${pct}%</div><div style="font-size:11px;color:#999">Score</div></div>
+      <div style="text-align:center"><div style="font-size:22px;font-weight:600;color:#378ADD">${correct}/${earned}</div><div style="font-size:11px;color:#999">${lang==='hi'?'सही उत्तर':'Correct'}</div></div>
+    </div>
+    <div class="cert-date">${today}</div>
+  </div>`;
+}
+
+function downloadCert(){
+  const earned=Object.keys(quizScores).length;
+  const correct=Object.values(quizScores).filter(v=>v).length;
+  const pct=earned>0?Math.round((correct/earned)*100):0;
+  const today=new Date().toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{year:'numeric',month:'long',day:'numeric'});
+  // Remove existing modal if any
+  const old=document.getElementById('certModal');
+  if(old) old.remove();
+  const modal=document.createElement('div');
+  modal.id='certModal';
+  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;';
+  modal.innerHTML=`
+  <div id="certBox" style="background:#fff;border:4px solid #378ADD;border-radius:20px;padding:2.5rem 2rem;text-align:center;max-width:600px;width:100%;position:relative;max-height:90vh;overflow-y:auto;">
+    <div style="position:absolute;inset:10px;border:2px dashed #378ADD;border-radius:14px;pointer-events:none"></div>
+    <button onclick="document.getElementById('certModal').remove()" style="position:absolute;top:16px;right:16px;background:#f0f0f0;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:16px;line-height:1;z-index:10">✕</button>
+    <div style="font-size:52px;margin-bottom:0.5rem">🛡️</div>
+    <div style="font-size:12px;letter-spacing:3px;color:#888;text-transform:uppercase;margin-bottom:0.25rem">${T('certTitle')}</div>
+    <div style="font-size:26px;font-weight:700;color:#185FA5;margin-bottom:0.75rem">${T('certHeading')}</div>
+    <div style="font-size:14px;color:#555;margin-bottom:0.25rem">${T('certThis')}</div>
+    <div style="font-size:28px;font-weight:600;color:#1a1a1a;margin:0.75rem 0;font-style:italic;border-bottom:2px solid #378ADD;display:inline-block;padding-bottom:4px">${userName}</div>
+    <div style="font-size:14px;color:#555;margin:0.75rem 0 0.25rem">${T('certHas')}</div>
+    <div style="font-size:14px;color:#555;line-height:1.7"><strong>${T('certDesc')}</strong><br>${T('certCovering')}</div>
+    <div style="display:flex;justify-content:center;gap:3rem;margin:1.5rem 0">
+      <div><div style="font-size:26px;font-weight:700;color:#378ADD">${pct}%</div><div style="font-size:11px;color:#999">Score</div></div>
+      <div><div style="font-size:26px;font-weight:700;color:#378ADD">${correct}/${earned}</div><div style="font-size:11px;color:#999">${lang==='hi'?'सही उत्तर':'Correct'}</div></div>
+    </div>
+    <div style="font-size:12px;color:#aaa;margin-bottom:1.25rem">${today}</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button onclick="printCert()" style="padding:8px 18px;border-radius:8px;background:#378ADD;color:#fff;border:none;cursor:pointer;font-size:14px">🖨️ ${lang==='hi'?'प्रिंट करें':'Print Certificate'}</button>
+      <button onclick="document.getElementById('certModal').remove()" style="padding:8px 18px;border-radius:8px;background:#f0f0f0;border:none;cursor:pointer;font-size:14px">✕ ${lang==='hi'?'बंद करें':'Close'}</button>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
+  // Close on backdrop click
+  modal.addEventListener('click', function(e){ if(e.target===modal) modal.remove(); });
+}
+
+function printCert(){
+  const box=document.getElementById('certBox');
+  const w=window.open('','_blank','width=700,height=600');
+  if(w){
+    w.document.write('<html><head><title>Certificate</title><style>body{font-family:Georgia,serif;margin:2rem;text-align:center}@media print{body{margin:0}}</style></head><body>'+box.innerHTML+'<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>');
+    w.document.close();
+  } else {
+    // Fallback: use CSS print trick
+    const style=document.createElement('style');
+    style.id='printStyle';
+    style.textContent='@media print{body>*:not(#certModal){display:none!important}#certModal{position:static!important;background:none!important;padding:0!important}#certBox{box-shadow:none!important;max-height:none!important}}';
+    document.head.appendChild(style);
+    window.print();
+    setTimeout(()=>{const s=document.getElementById('printStyle');if(s)s.remove();},1000);
+  }
+}
+
+function answerQuiz(qid,chosen,correct){
+  if(quizAnswers[qid]!==undefined)return;
+  quizAnswers[qid]=chosen;quizScores[qid]=chosen===correct;
+  saveProgress();renderSection();
+}
+
+function restartAll(){
+  quizAnswers={};quizScores={};current=0;saveProgress();renderSection();
+}
+
+function renderSection(){
+  const s=sections[current];
+  let html='';
+  if(s==='intro') html=renderIntro();
+  else if(s==='recognize') html=renderRecognize();
+  else if(s==='fakeurl') html=renderFakeURL();
+  else if(s==='social') html=renderSocial();
+  else if(s==='tips') html=renderTips();
+  else if(s==='result') html=renderResult();
+  else if(quizData[s]) html=renderQuiz(s);
+  document.getElementById('content').innerHTML=html;
+
+  const pct=Math.round((current/(sections.length-1))*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('pageIndicator').textContent=(current+1)+' / '+sections.length;
+  document.getElementById('prevBtn').disabled=current===0;
+  document.getElementById('btn-back').textContent=T('back');
+
+  const nb=document.getElementById('nextBtn');
+  const nl=document.getElementById('btn-next');
+  if(current===sections.length-1){nb.style.display='none';}
+  else{nb.style.display='';nl.textContent=current===sections.length-2?T('seeResults'):T('next');}
+
+  const tabs=T('tabs');
+  document.getElementById('navTabs').innerHTML=sections.map((sec,i)=>{
+    let cls='tab';
+    if(i===current)cls+=' active';else if(i<current)cls+=' done';
+    return `<button class="${cls}" onclick="goTo(${i})">${tabs[i]}</button>`;
+  }).join('');
+}
+
+function navigate(dir){
+  const n=current+dir;
+  if(n>=0&&n<sections.length){current=n;saveProgress();renderSection();window.scrollTo(0,0);}
+}
+
+function goTo(i){current=i;saveProgress();renderSection();}
+
+if(!loadProgress()){
+  document.getElementById('ns-title').textContent=T('welcome');
+  document.getElementById('ns-sub').textContent=T('welcomeSub');
+  document.getElementById('nameInput').placeholder='Enter your full name...';
+  document.getElementById('ns-btn').textContent=T('startBtn');
+}
+</script>
+</body>
+</html>
